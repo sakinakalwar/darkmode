@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark/Light Mode Toggle</title>
+<style>
+body {
+background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFt4izXbpiPcfhObiy0TRRzRasuksPy4vGaA&s");
+  font-family: Arial, sans-serif;
+  margin:0;
+  padding:0;
+  background-color:#fff;
+  color:#000;
+  transition: background-color 0.5s, color 0.5s;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+  gap:20px;
+}
+.toggle-switch{
+  position: relative;
+  width: 80px;
+  height: 40px;
+  background:#ddd;
+  border-radius:20px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  padding:5px;
+  transition: background 0.3s;
+}
+.toggle-switch .circle{
+  width:30px;
+  height:30px;
+  background:#fff;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition: transform 0.3s, background 0.3s;
+  font-size:16px;
+}
+.toggle-switch.dark{
+  background:#444;
+}
+.toggle-switch.dark .circle{
+  transform: translateX(40px);
+  background:#222;
+  color:#fff;
+}
+h1{transition: color 0.5s;}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Dark / Light Mode Example</h1>
+  <div class="toggle-switch" id="themeToggle">
+    <div class="circle" id="circle">☀️</div>
+  </div>
+</div>
+<script>
+const toggle = document.getElementById('themeToggle');
+const circle = document.getElementById('circle');
+
+let theme = localStorage.getItem('theme') || 'light';
+setTheme(theme);
+
+function setTheme(mode){
+  if(mode==='dark'){
+    document.body.style.backgroundColor='#222';
+    document.body.style.color='#fff';
+    toggle.classList.add('dark');
+    circle.textContent='🌙';
+  }else{
+    document.body.style.backgroundColor='#fff';
+    document.body.style.color='#000';
+    toggle.classList.remove('dark');
+    circle.textContent='☀️';
+  }
+  localStorage.setItem('theme', mode);
+}
+
+toggle.addEventListener('click', ()=>{
+  theme = (theme==='light') ? 'dark' : 'light';
+  setTheme(theme);
+});
+</script>
+</body>
+</html>
